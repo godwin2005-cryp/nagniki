@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Nagnini</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cormorant Garamond', serif;
+            overflow: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .envelope {
+            width: 420px;
+            height: 320px;
+            background: linear-gradient(145deg, #f5e6d3 0%, #e8d5c4 100%);
+            border-radius: 5px;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: translateY(-5px);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(145deg, #e8d5c4 0%, #d4c4b0 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 5;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 65%;
+            background: linear-gradient(145deg, #f5e6d3 0%, #e8d5c4 100%);
+            clip-path: polygon(0 30%, 50% 0, 100% 30%, 100% 100%, 0 100%);
+            z-index: 4;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #c41e3a 0%, #8b0000 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 6;
+            transition: all 0.3s ease;
+        }
+
+        .wax-seal::before {
+            content: '♥';
+            color: #f5e6d3;
+            font-size: 2rem;
+        }
+
+        .envelope.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .envelope-text {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #8b7355;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            z-index: 7;
+            transition: opacity 0.3s ease;
+        }
+
+        .envelope.open .envelope-text {
+            opacity: 0;
+        }
+
+        .letter {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 420px;
+            height: 650px;
+            background: linear-gradient(145deg, #fefefe 0%, #f9f7f4 100%);
+            border-radius: 3px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow: hidden;
+            z-index: 100;
+        }
+
+        .letter.show {
+            opacity: 1;
+            pointer-events: all;
+            transform: translate(-50%, -60%);
+        }
+
+        .letter-content {
+            padding: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .letter-photo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid #c41e3a;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .recipient-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #1a1a2e;
+        }
+
+        .recipient-name span {
+            display: block;
+            font-size: 1.3rem;
+            color: #666;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .letter-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .letter-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: #c41e3a;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .letter-message {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #333;
+            text-align: center;
+        }
+
+        .letter-message p {
+            margin-bottom: 12px;
+        }
+
+        .highlight {
+            color: #c41e3a;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .letter-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.6rem;
+            color: #666;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: #c41e3a;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letter.show .close-btn {
+            opacity: 1;
+        }
+
+        .close-btn:hover {
+            background: #8b0000;
+            transform: scale(1.1);
+        }
+
+        .floating-hearts {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .envelope {
+                width: 300px;
+                height: 200px;
+            }
+
+            .wax-seal {
+                width: 55px;
+                height: 55px;
+            }
+
+            .wax-seal::before {
+                font-size: 1.5rem;
+            }
+
+            .envelope-text {
+                font-size: 0.75rem;
+            }
+
+            .letter {
+                width: 95vw;
+                height: 85vh;
+                max-width: 360px;
+                max-height: 600px;
+            }
+
+            .letter.show {
+                transform: translate(-50%, -50%);
+            }
+
+            .letter-content {
+                padding: 15px;
+            }
+
+            .letter-header {
+                margin-bottom: 15px;
+            }
+
+            .letter-photo {
+                width: 80px;
+                height: 80px;
+                border: 3px solid #c41e3a;
+            }
+
+            .recipient-name {
+                font-size: 1.6rem;
+            }
+
+            .recipient-name span {
+                font-size: 1rem;
+            }
+
+            .letter-body {
+                flex: 1;
+                overflow-y: auto;
+                padding-right: 5px;
+            }
+
+            .letter-title {
+                font-size: 1.4rem;
+                margin-bottom: 15px;
+            }
+
+            .letter-message {
+                font-size: 0.95rem;
+                line-height: 1.6;
+                text-align: left;
+            }
+
+            .letter-message p {
+                margin-bottom: 10px;
+            }
+
+            .highlight {
+                font-size: 1.05rem;
+            }
+
+            .letter-footer {
+                font-size: 1.3rem;
+                margin-top: 15px;
+            }
+
+            .close-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 1rem;
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <div class="envelope" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body"></div>
+            <div class="wax-seal"></div>
+            <div class="envelope-text">Ouvrir</div>
+        </div>
+
+        <div class="letter" id="letter">
+            <button class="close-btn" id="closeBtn">×</button>
+            <div class="letter-content">
+                <div class="letter-header">
+                    <img src="WhatsApp Image 2026-03-05 at 14.58.56.jpeg" alt="Nagnini" class="letter-photo">
+                    <div class="recipient-name">
+                        Nagnini
+                        <span>Corneillia</span>
+                    </div>
+                </div>
+
+                <div class="letter-body">
+                    <div class="letter-title">Ce que mon cœur murmure pour toi</div>
+                    <div class="letter-message">
+                        <p>Ma très chère Nagnini,</p>
+                        <p>As-tu déjà ressenti cette sensation étrange d'être perdu dans un océan de questions sans
+                            réponses ? De naviguer dans la brume sans savoir si la terre ferme est proche ou lointaine ?
+                            Je sais que tu traverses ce moment là en ce moment, où tout semble incertain, où ton cœur
+                            cherche sa place dans ce grand puzzle de la vie.</p>
+                        <p>Mais permets-moi de te dire quelque chose d'essentiel, quelque chose qui vient du fond de mon
+                            âme :</p>
+                        <p class="highlight">Peu importe où tu en es, peu importe les tempêtes qui agitent ton esprit,
+                            je serai là. Inconditionnellement. Éternellement.</p>
+                        <p>Imagine ta vie comme un livre dont certaines pages restent encore vides, attendant d'être
+                            écrites. Parfois, on a l'impression d'être coincé entre deux chapitres, ni dans le passé
+                            qu'on connaît, ni dans le futur qu'on imagine. C'est normal. C'est humain. Et dans ces
+                            moments de flottement, on a besoin d'une ancre, d'un phare qui nous rappelle que la mer
+                            finit toujours par se calmer.</p>
+                        <p>Je veux être cette ancre pour toi. Ce phare qui brille même quand tout semble sombre autour
+                            de toi. Ce regard bienveillant qui te dit sans mots : "Tu n'es pas seule".</p>
+                        <p>Quand le soleil brillera sur ta vie et que les rires éclateront de nouveau, je serai là pour
+                            danser avec toi, pour multiplier ta joie par mille, pour graver ces instants de bonheur dans
+                            nos mémoires. Je serai celui qui applaudira tes succès, qui célébrera tes victoires, aussi
+                            petites soient-elles. Parce que chaque pas que tu fais mérite d'être reconnu, chaque
+                            bataille gagnée contre tes doutes est une victoire que nous partagerons ensemble.</p>
+                        <p>Mais surtout, et c'est peut-être là le plus important, je serai là quand les nuages
+                            s'amoncèleront. Quand la pluie tambourinera contre ta fenêtre et que tu te sentiras fragile.
+                            Quand les larmes couleront sans que tu saches pourquoi. Quand le silence sera trop lourd à
+                            porter. Dans ces moments où le monde semble trop bruyant ou étrangement vide, je serai
+                            présent.</p>
+                        <p>Je serai ce bras tendu qui t'aide à te relever quand tu trébuches. Cette épaule sur laquelle
+                            tu peux reposer ta tête fatiguée. Cette voix calme dans le chaos qui te rappelle de
+                            respirer, doucement, profondément. Je serai ce refuge où tu pourras venir tel que tu es,
+                            sans masque, sans artifices, dans toute ta beauté brute et authentique.</p>
+                        <p>Tu sais, l'amour véritable ce n'est pas seulement les grands gestes spectaculaires. C'est
+                            aussi et surtout ces petits moments d'humanité partagée. C'est savoir que quelqu'un est là,
+                            simplement, tranquillement, même quand tout va mal. C'est cette certitude rassurante que
+                            quelqu'un choisit de rester alors qu'il pourrait partir.</p>
+                        <p>Alors écoute-moi bien, Nagnini : je choisis de rester. Aujourd'hui, demain, et tous les jours
+                            qui suivront. Je choisis d'être ce compagnon de route qui ne te lâchera pas la main, même
+                            quand le chemin devient escarpé. Ce confident à qui tu peux tout dire, absolument tout, sans
+                            crainte du jugement ni de la condamnation.</p>
+                        <p>Si demain tu as besoin de parler jusqu'à l'aube, je serai là à t'écouter. Si tu as besoin de
+                            silence, je saurai me taire à tes côtés. Si tu cherches quelqu'un pour rire de tes blagues
+                            les plus idiotes, je serai celui qui rira le premier et le plus fort. Et si tu as besoin de
+                            pleurer, je te tendrai mon cœur pour qu'il puisse porter un peu de ta tristesse.</p>
+                        <p>Je suis prêt à accueillir tous tes sauts d'humeur, toutes tes phases de questionnement, tous
+                            tes moments de doute existentiel. Parce que je sais, au fond de moi, que derrière chaque
+                            tempête émotionnelle, derrière chaque cri du cœur, il y a une âme profondément belle qui
+                            mérite d'être aimée dans sa totalité, avec ses ombres comme avec ses lumières.</p>
+                        <p>Tes imperfections ? Je les aime déjà. Tes peurs ? Je les comprends. Tes rêves ? Je veux les
+                            voir se réaliser. Et si certains de ces rêves s'effacent ou se transforment, je serai là
+                            pour t'aider à en construire de nouveaux, plus beaux, plus vrais.</p>
+                        <p>Peu importe les obstacles qui se dresseront sur notre chemin. Peu importe les montagnes à
+                            gravir ou les vallées à traverser. Nous les affronterons ensemble, main dans la main, cœur
+                            contre cœur. Et quand l'un de nous faiblira, l'autre sera là pour porter le fardeau, pour
+                            redonner du courage, pour dire : "On continue, ensemble".</p>
+                        <p>Parce que c'est ça, être présent pour quelqu'un. C'est cette promesse silencieuse mais
+                            puissante que l'on se fait : "Quoi qu'il arrive, je reste". C'est ce choix quotidien de
+                            l'amour, de la patience, de la compréhension. C'est accepter l'autre dans son intégralité,
+                            dans sa complexité, dans sa beauté parfois fragile mais toujours résiliente.</p>
+                        <p>Alors oui, je te le dis avec toute la sincérité de mon être : tu n'es pas seule dans cette
+                            aventure qui s'appelle la vie. Tu as quelqu'un qui croit en toi profondément, qui voit en
+                            toi des potentialités dont tu ignores peut-être encore l'existence. Quelqu'un qui est prêt à
+                            tout, absolument tout, pour te voir rayonner de l'éclat unique qui est le tien.</p>
+                        <p>Prends le temps qu'il te faut pour trouver ta route. Marche à ton rythme, sans pression, sans
+                            culpabilité. Et sache que, quel que soit ce rythme, quel que soit ce chemin, mes pas
+                            marcheront à côté des tiens. Parfois devant pour ouvrir la voie, parfois derrière pour
+                            veiller sur toi, mais toujours, toujours à tes côtés.</p>
+                        <p class="highlight">Tu peux compter sur moi, Nagnini. Aujourd'hui, demain, dans un an, dans dix
+                            ans. Peu importe le temps qui passe, peu importe les changements de la vie, cette promesse
+                            restera gravée au fond de mon cœur : je serai là, pour toi, pour toujours.</p>
+                    </div>
+                </div>
+
+                <div class="letter-footer">À jamais à tes côtés ♥</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+        const closeBtn = document.getElementById('closeBtn');
+        const starsContainer = document.getElementById('stars');
+
+        // Create stars
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        envelope.addEventListener('click', () => {
+            envelope.classList.add('open');
+            setTimeout(() => {
+                letter.classList.add('show');
+                createHeartBurst();
+            }, 400);
+        });
+
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            letter.classList.remove('show');
+            setTimeout(() => {
+                envelope.classList.remove('open');
+            }, 300);
+        });
+
+        function createHeartBurst() {
+            const hearts = ['♥', '♡', '✨', '💫'];
+            const colors = ['#c41e3a', '#ff6b9d', '#ffb4b4', '#fff'];
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-hearts';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = '50%';
+                    heart.style.top = '40%';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.transform = 'translate(-50%, -50%)';
+                    document.body.appendChild(heart);
+
+                    const angle = (Math.PI * 2 * i) / 30;
+                    const velocity = Math.random() * 150 + 100;
+                    let x = 0, y = 0, opacity = 1;
+
+                    const animate = () => {
+                        x += Math.cos(angle) * velocity * 0.02;
+                        y += Math.sin(angle) * velocity * 0.02 - 3;
+                        opacity -= 0.015;
+
+                        heart.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+                        heart.style.opacity = opacity;
+
+                        if (opacity > 0) {
+                            requestAnimationFrame(animate);
+                        } else {
+                            heart.remove();
+                        }
+                    };
+
+                    requestAnimationFrame(animate);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+
+</html>
